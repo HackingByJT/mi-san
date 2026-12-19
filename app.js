@@ -148,9 +148,9 @@
 
     const nN = p.left.names.length, nM = p.left.numbers.length;
     const fromO = rotO, fromI = rotI;
-    const toO = San.spinTarget(fromO, p.nameIndex, nN, San.randFloat(), 1, 6);
-    const toI = San.spinTarget(fromI, p.numberIndex, nM, San.randFloat(), -1, 4);
-    const dur = reduced ? 900 : 6200;
+    const toO = San.spinTarget(fromO, p.nameIndex, nN, San.randFloat(), 1, 10);
+    const toI = San.spinTarget(fromI, p.numberIndex, nM, San.randFloat(), -1, 7);
+    const dur = reduced ? 900 : 10000;
     const t0 = performance.now();
     let lastSeg = San.segmentAt(rotO, nN);
 
