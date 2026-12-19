@@ -1,92 +1,100 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Mi SAN · Sorteo doble</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#152f29;font:16px system-ui}main{width:min(940px,92%);margin:28px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:25px}strong{font-size:23px;letter-spacing:-1px}small,p{color:#536861}article{background:#103e34;color:white;border-radius:26px;padding:38px;position:relative;overflow:hidden}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:10px 0}article p{color:#d2e6de;max-width:60%;margin:0;line-height:1.55}b{color:#caf879;font-size:12px;letter-spacing:2px}i{position:absolute;right:6%;top:15%;display:grid;place-items:center;border-radius:50%;width:132px;aspect-ratio:1;background:radial-gradient(circle at 30% 20%,#edffba,#b7f05b 55%,#669434);color:#12392d;font:bold 58px system-ui;transform:rotate(14deg);box-shadow:0 14px 24px #001e1980}i:last-child{right:18%;top:46%;width:96px;background:radial-gradient(circle at 30% 20%,#fff,#ffe0b0 60%,#e59450);transform:rotate(-18deg);font-size:42px}
-section{background:white;border:1px solid #e1e5dc;border-radius:22px;padding:25px;margin-top:18px}h2{margin:0;font-size:21px}span{background:#edf5dc;border-radius:30px;padding:6px 12px;font-size:14px}textarea{width:100%;resize:vertical;font:16px/1.65 system-ui;padding:14px;border:1px solid #cbd6cf;border-radius:13px;background:#fafbf8;outline-color:#318965}button{font:600 16px system-ui;border:0;border-radius:13px;background:#c1f374;color:#12392d;padding:15px;cursor:pointer;width:100%;margin-top:12px}button:hover{filter:brightness(.95)}button+button{background:#edf1ec}#error{color:#a13924}#error:empty{margin:0}.pair{display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere;animation:show .4s backwards}.pair span{font-weight:bold;min-width:48px;text-align:center}footer{text-align:center;font-size:13px;margin:20px;color:#536861}@keyframes show{from{opacity:0;transform:translateY(8px)}}@media(max-width:680px){article,section{padding:20px}i{width:62px;font-size:27px;top:6%}i:last-child{width:44px;font-size:19px;top:21%;right:19%}article p{max-width:100%}h1{margin-top:36px}h2{font-size:18px}small{font-size:12px}}@media(prefers-reduced-motion:reduce){.pair{animation:none}}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi SAN · Ruleta de turnos</title>
+<meta name="description" content="Ruleta para sortear los turnos de un SAN: nombres y números sin repetir, calendario quincenal y PDF.">
+<meta name="theme-color" content="#120d2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffc94d'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23120d2b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-body{background:#f1f3fb;color:#201c40}main{width:min(1080px,92%)}strong{color:#5038ce}article{background:radial-gradient(ellipse at 85% 120%,#9961ff,transparent 60%),#281d66;border-radius:24px}article p{color:#ece7ff}article:before{content:"";position:absolute;width:350px;height:350px;border-radius:100%;border:1px solid #ffffff38;right:-35px;top:-70px;box-shadow:0 0 0 34px #ffffff0e,0 0 0 68px #ffffff0a}i:last-child{background:radial-gradient(circle at 30% 20%,#fff,#ffbfb1 50%,#e77570)}section{border-color:#e3e1f2;box-shadow:0 6px 24px #35228a08}button{background:#563be0;color:white}button+button{background:#eeecff;color:#4934bc}span{background:#eeecff;color:#4934bc}textarea,input,select{background:#f9f9fe;border:1px solid #dedcee;outline-color:#7159ea;color:inherit}input,select{width:100%;padding:12px;border-radius:10px;font-size:16px;margin-top:6px}label{display:block;min-width:0}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}output{display:block;background:#f2efff;padding:18px;border-radius:16px;margin-top:18px;line-height:1.7}output strong{display:block;font-size:30px}#stage{text-align:center;background:#241957;color:white;border-radius:18px;padding:24px;margin:16px 0;overflow-wrap:anywhere}#stage strong{color:#ceff80;display:block;font-size:36px}#stage button{background:#ceff80;color:#241957}#stage small{color:#dad5ff}.pair time{margin-left:auto;font-size:14px;color:#625b82;white-space:nowrap}
-@media(min-width:800px){#panel{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}#entry{grid-row:1;grid-column:1}#setup{grid-column:2}textarea{height:220px}}[hidden]{display:none!important}
-</style>
-<main><header><strong>✳ Mi SAN</strong><small>Sorteo de turnos</small></header>
-<article><b>DOBLE SORTEO</b><h1>¿Qué número te toca?</h1><p>Mezclamos los nombres y los números por separado. Cada persona recibe un turno único.</p><i>7</i><i>2</i></article>
-<div id="panel"><section id="setup"><h2>Plan del SAN</h2><p>Opcional · Calcula cuánto recibe cada persona.</p><aside>
-<label>Aporte en RD$<input id="amount" type="number" min="0" step="0.01" placeholder="0"></label>
-<label>Frecuencia<select id="freq"><option value="7">Semanal</option><option value="15">Cada 15 días</option><option value="30">Mensual</option></select></label></aside>
-<label style="margin-top:16px">Primer cobro<input id="start" type="date"></label>
-<output id="summary"></output></section><section id="entry"><div class=row><h2><label for="names">Participantes</label></h2><span id="count"></span></div>
-<p>Escribe o pega un nombre por línea. Si alguien juega dos números, usa «Ana A» y «Ana B».</p>
-<textarea id="names" rows="6" placeholder="Ana&#10;Carlos&#10;María&#10;José"></textarea>
-<p id="error" role=alert></p><button id="draw">⤨　Sortear nombres y números</button></section>
-</div><section id="results" hidden><div class=row><h2>Resultado del SAN</h2><span id="total"></span></div><p id="stamp"></p><div id="stage"></div><div id="list"></div><button id="copy">Copiar para WhatsApp</button><textarea id="manual" hidden readonly></textarea><button id="reset">Nueva rifa</button></section>
-<footer id="note">El resultado se guarda solo en este navegador.</footer></main>
-<script>
-const el=id=>document.getElementById(id), input=el('names');
-function shuffle(a){
- const buf=new Uint32Array(1);
- for(let n=a.length;n>1;n--){
- const limit=4294967296-4294967296%n;
- do{crypto.getRandomValues(buf)}while(buf[0]>=limit);
- const j=buf[0]%n;
- [a[n-1],a[j]]=[a[j],a[n-1]]
- }return a
-}
-function match(names){
- const numbers=shuffle(names.map((_,i)=>i+1));
- return shuffle([...names]).map((name,i)=>[numbers[i],name])
-}
-const read=()=>input.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-const money=n=>n.toLocaleString('es-DO',{style:'currency',currency:'DOP'});
-function dateAt(start,f,i){
- if(!start)return '';
- let d=new Date(start+'T12:00:00'),day=d.getDate();
- if(f==30){d.setDate(1);d.setMonth(d.getMonth()+i);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}
- else d.setDate(day+i*f);
- return d.toLocaleDateString('es-DO',{day:'numeric',month:'short',year:'numeric'})
-}
-function plan(){
- const n=read().length;
- el('summary').innerHTML='Fondo por turno<strong>'+money(n*Math.max(0,+el('amount').value))+'</strong>'+n+' participantes · '+n+' cobros';
-}
-el('setup').oninput=plan;
-function update(){plan();let n=read().length;el('count').textContent=n?'Del 1 al '+n:'0 turnos';el('error').textContent=''}
-input.oninput=update;update();
-let data;
-function render(reveal=false){
- el('panel').hidden=true;
- let stage=el('stage'),idx=0;
- stage.hidden=!reveal;
- const visible=on=>{for(const id of ['copy','reset','list'])el(id).hidden=!on};
- visible(!reveal);
- function next(){
- if(idx===data.order.length){stage.hidden=true;visible(true);return}
- const [num,name]=data.order[idx++];
- stage.innerHTML='<small>Revelación '+idx+' de '+data.order.length+'</small><strong></strong><button>Continuar</button><button>Ver lista completa</button>';
- stage.querySelector('strong').textContent=name+' · Nº '+num;
- stage.children[2].onclick=next;stage.children[3].onclick=()=>{idx=data.order.length;next()};
- }
- if(reveal)next();
- const info=data.amount?' · '+money(data.amount*data.rows.length)+' por turno':'';
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><strong id="brandTitle">Mi SAN</strong><small>Ruleta de turnos</small></div></div>
+  <button id="sound" class="ghost icon" aria-pressed="true" title="Sonido">🔊</button>
+</header>
 
- el('entry').hidden=true;el('results').hidden=false;
- el('stamp').textContent='Orden de cobro · '+data.date+info;
- el('total').textContent=data.rows.length+' turnos';
- el('list').replaceChildren();
- data.rows.forEach(([n,name],i)=>{
- let row=document.createElement('div'),badge=document.createElement('span');
- row.className='pair';row.style.animationDelay=Math.min(i*65,650)+'ms';badge.textContent=String(n).padStart(2,'0');row.append(badge,document.createTextNode(name));let t=document.createElement('time');t.textContent=dateAt(data.start,data.freq,n-1);row.append(t);el('list').append(row)
- });
- el('manual').value='*SAN · Orden de cobro*\n'+data.date+info+'\n'+data.rows.map(([n,name])=>n+'. '+name+'  '+dateAt(data.start,data.freq,n-1)).join('\n')
-}
-function save(){try{localStorage.setItem('sanDraw',JSON.stringify(data))}catch{el('note').textContent='No se pudo guardar. Copia el resultado antes de salir.'}}
-el('draw').onclick=()=>{
- let a=read();
- if(a.length<2)return el('error').textContent='Agrega al menos dos participantes.';
- let seen=new Set;
- for(let name of a){let k=name.normalize().toLowerCase().replace(/\s+/g,' ');if(seen.has(k))return el('error').textContent='Nombre repetido. Añade un apellido o una inicial a «'+name+'».';seen.add(k)}
- if(!el('amount').reportValidity()||!el('start').reportValidity())return;
- const order=match(a);
- data={order,amount:+el('amount').value,start:el('start').value,freq:+el('freq').value,date:new Date().toLocaleString('es-DO'),rows:[...order].sort((a,b)=>a[0]-b[0])};save();render(true)
-};
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('manual').value);el('copy').textContent='✓ Lista copiada'}catch{el('manual').hidden=false;el('manual').select()}};
-el('reset').onclick=()=>{if(!confirm('¿Borrar el resultado y preparar otra rifa?'))return;input.value=data.rows.map(r=>r[1]).join('\n');el('panel').hidden=false;data=null;save();update();el('results').hidden=true;el('entry').hidden=false;el('manual').hidden=true;el('copy').textContent='Copiar para WhatsApp'};
-try{data=JSON.parse(localStorage.getItem('sanDraw'));if(data)render()}catch{}
-</script></html>
+<main>
+  <section class="stage">
+    <div class="wheel-wrap">
+      <div class="wheel" id="wheel">
+        <div class="lights" id="lights" aria-hidden="true"></div>
+        <canvas id="outer" aria-hidden="true"></canvas>
+        <canvas id="inner" aria-hidden="true"></canvas>
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="pointer small" aria-hidden="true"></div>
+        <button id="spin" class="hub" aria-describedby="spinHint"><span>GIRAR</span></button>
+      </div>
+    </div>
+    <p id="spinHint" class="hint">El aro exterior elige al participante y el interior su número. Lo que sale ya no vuelve a salir.</p>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="progressText" class="hint strong"></p>
+  </section>
+
+  <section class="side">
+    <div class="card" id="peopleCard">
+      <div class="card-head"><h2>Participantes</h2><span class="pill" id="count">0</span></div>
+      <form id="addForm" class="add">
+        <label class="sr" for="nameInput">Nombre del participante</label>
+        <input id="nameInput" autocomplete="off" maxlength="400" placeholder="Escribe un nombre y pulsa Enter">
+        <button class="primary" type="submit">Agregar</button>
+      </form>
+      <p class="tip" id="lockTip">También puedes pegar varios nombres separados por líneas o comas.</p>
+      <p id="error" class="error" role="alert"></p>
+      <ul id="people" class="people"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Plan del SAN</h2><span class="pill gold">Quincenal</span></div>
+      <div class="fields">
+        <label>Nombre del SAN<input id="title" maxlength="50" placeholder="Mi SAN"></label>
+        <label>Cuota quincenal (RD$)<input id="cuota" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label class="wide">Fecha de inicio<input id="start" type="date"></label>
+      </div>
+      <div class="stats">
+        <div><small>Cada turno recibe</small><b id="pot">—</b></div>
+        <div><small>Primer pago</small><b id="first">—</b></div>
+        <div><small>Último pago</small><b id="last">—</b></div>
+      </div>
+      <p class="tip">Se paga los días <b>15</b> y <b>30</b> de cada mes (en febrero, el último día del mes).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Turnos sorteados</h2><span class="pill" id="done">0</span></div>
+      <ol id="results" class="results"></ol>
+      <div class="actions">
+        <button id="pdf" class="primary">⬇ Descargar PDF</button>
+        <button id="copy" class="ghost">Copiar para WhatsApp</button>
+        <button id="restart" class="ghost">Repetir sorteo</button>
+        <button id="clear" class="ghost danger">Nuevo SAN</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Los datos se guardan solo en este navegador. Esta app no procesa dinero.</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <small id="mStep"></small>
+    <div class="ball" id="mNumber"></div>
+    <h3 id="mName"></h3>
+    <p id="mDate"></p>
+    <p class="amount" id="mAmount"></p>
+    <button id="mClose" class="primary big">¡Continuar!</button>
+  </div>
+</div>
+<div id="live" class="sr" aria-live="assertive"></div>
+
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/jspdf.plugin.autotable.min.js" defer></script>
+<script src="san.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
